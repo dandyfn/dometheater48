@@ -1,0 +1,4 @@
+# Simpan file teks dengan akhir baris yang konsisten.
+* text=auto
+# File .bat Windows wajib CRLF, kalau tidak bisa gagal dijalankan.
+*.bat text eol=crlf

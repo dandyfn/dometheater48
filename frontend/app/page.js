@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { api } from '@/lib/api';
+import { api, fmt } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import SearchBox from '@/components/SearchBox';
 import { Cover } from '@/components/StoryCard';
-import { Logo } from '@/components/ui';
+import { Avatar, Logo } from '@/components/ui';
 
 export default function LandingPage() {
   const { user, ready } = useAuth();
@@ -66,16 +66,14 @@ export default function LandingPage() {
             {photos.map((p, i) => (
               <img key={p.id} src={p.url || ''} alt="" style={{ position: 'absolute', left: i ? '42%' : '2%', top: i ? 0 : 30, height: i ? 470 : 500, transform: `rotate(${i ? 5 : -4}deg)`, filter: 'drop-shadow(0 0 3px #fff) drop-shadow(0 10px 24px rgba(28,18,32,.25))' }} />
             ))}
-            <div className="card row gap-12" style={{ position: 'absolute', left: '28%', top: 380, width: 300, padding: '16px 18px', boxShadow: '0 14px 34px rgba(28,18,32,.18)', border: 0 }}>
-              <span className="avatar" style={{ width: 44, height: 44 }}>AT</span>
-              <div className="stack gap-4 grow"><strong className="small">ayu.teater</strong><span className="small">dari antre tiket sampai nangis di bab 3 dalam satu malam</span></div>
-              <span className="tiny muted center">♡<br />95</span>
-            </div>
-            <div className="card row gap-12" style={{ position: 'absolute', left: '44%', top: 470, width: 300, padding: '16px 18px', boxShadow: '0 14px 34px rgba(28,18,32,.18)', border: 0 }}>
-              <span className="avatar" style={{ width: 44, height: 44, background: '#E9D5FF', color: '#6D28D9' }}>BO</span>
-              <div className="stack gap-4 grow"><strong className="small">bima.oshi</strong><span className="small">Stikernya muncul pas adegan chant, aku teriak beneran</span></div>
-              <span className="tiny muted center">♡<br />113</span>
-            </div>
+            {/* Kartu melayang berisi 2 cerita tren SUNGGUHAN dari database (bukan komentar karangan). */}
+            {trend.slice(0, 2).map((s, i) => (
+              <div key={s.id} className="card row gap-12" style={{ position: 'absolute', left: i ? '44%' : '28%', top: i ? 470 : 380, width: 300, padding: '16px 18px', boxShadow: '0 14px 34px rgba(28,18,32,.18)', border: 0 }}>
+                <Avatar user={s.author} size={44} />
+                <div className="stack gap-4 grow" style={{ minWidth: 0 }}><strong className="small">{s.title}</strong><span className="small muted">@{s.author.username}</span></div>
+                <span className="tiny muted center">♡<br />{fmt(s.like_count)}</span>
+              </div>
+            ))}
           </div>
         </div>
         <div className="stack gap-24" style={{ maxWidth: 1280, margin: '0 auto', padding: '0 48px 80px' }}>

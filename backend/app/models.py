@@ -1,7 +1,7 @@
 """22 tabel database dometheater48 (lihat dokumen rancangan database).
 
 Nilai pilihan (status, jenis, dll.) disimpan sebagai teks biasa agar mudah dibaca
-di DBeaver/pgAdmin dan mudah ditambah tanpa mengubah tipe database.
+di phpMyAdmin/DBeaver dan mudah ditambah tanpa mengubah tipe database.
 """
 import uuid
 from datetime import date, datetime, timezone
@@ -198,7 +198,7 @@ class Media(Base):
     __tablename__ = "media"
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uid)
     owner_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True)
-    # avatar | banner_profil | sampul | banner_cerita | gambar | suara | video | latar | stiker | foto_member
+    # avatar | banner_profil | sampul | banner_cerita | gambar | suara | video | latar | stiker | foto_member | foto_email
     kind: Mapped[str] = mapped_column(String(20))
     original_path: Mapped[str] = mapped_column(String(300))
     processed_path: Mapped[str | None] = mapped_column(String(300), nullable=True)

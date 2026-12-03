@@ -10,5 +10,5 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 if not exist .env copy .env.example .env
 echo.
-echo Selesai. Buka backend\.env lalu cek isi DATABASE_URL (sandi PostgreSQL-mu).
+echo Selesai. Buka backend\.env lalu cek DATABASE_URL (database MySQL Laragon) dan pengaturan email SMTP.
 pause
