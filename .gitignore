@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+backend/.venv/
+backend/.env
+backend/storage_data/
+backend/dev_emails.log
+backend/dev_email_terakhir.html
+backend/*.db
+# Node
+frontend/node_modules/
+frontend/.next/
+frontend/.env.local
