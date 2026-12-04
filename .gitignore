@@ -11,3 +11,9 @@ backend/*.db
 frontend/node_modules/
 frontend/.next/
 frontend/.env.local
+
+sandikunci.txt
+
+/backend/.env.backup*
+
+/backend/.venv-*/

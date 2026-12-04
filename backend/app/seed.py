@@ -407,7 +407,7 @@ def main() -> None:
     db = SessionLocal()
     try:
         seed_base(db)
-        print("Tabel dan data awal siap. Admin:", settings.admin_username, "/", settings.admin_password)
+        print("Tabel dan data awal siap.")
         if "--demo" in sys.argv:
             seed_demo(db)
         if "--perbarui-contoh" in sys.argv:
