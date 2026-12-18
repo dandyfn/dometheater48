@@ -17,3 +17,18 @@ sandikunci.txt
 /backend/.env.backup*
 
 /backend/.venv-*/
+
+# Root environment files
+.env
+.env.*
+!.env.example
+
+# Frontend environment files
+frontend/.env*
+!frontend/.env.example
+
+# Database backups and dumps
+*.sql
+
+# Docker overrides and local secrets
+compose.override.yaml
